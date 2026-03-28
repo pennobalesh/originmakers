@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="OriginMakers connects you with verified local plumbers, electricians, cleaners, and welders. Book trusted pros near you in three simple steps. Fair rates, real reviews, hyperlocal availability." />
+  <meta name="theme-color" content="#059669" />
+  <title>OriginMakers | Book trusted local pros near you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Syne", "system-ui", "sans-serif"],
+            hero: ["Fraunces", "Georgia", "ui-serif", "serif"],
+            sans: ["DM Sans", "system-ui", "sans-serif"],
+          },
+          colors: {
+            brand: { DEFAULT: "#059669", dark: "#047857", soft: "#ecfdf5" },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .material-symbols-outlined { font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .font-hero { font-optical-sizing: auto; }
+    .hero-headline-gradient {
+      background: linear-gradient(105deg, #022c22 0%, #059669 45%, #0d9488 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://originmakers.example/#org",
+        "name": "OriginMakers",
+        "url": "https://originmakers.example/",
+        "logo": "https://originmakers.example/logo.png",
+        "description": "Hyperlocal marketplace for verified home and trade professionals.",
+        "sameAs": ["https://www.linkedin.com/company/originmakers"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://originmakers.example/#website",
+        "url": "https://originmakers.example/",
+        "name": "OriginMakers",
+        "publisher": { "@id": "https://originmakers.example/#org" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://originmakers.example/#/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://originmakers.example/#local",
+        "name": "OriginMakers Local Services",
+        "image": "https://originmakers.example/og.jpg",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Your City",
+          "addressRegion": "ST",
+          "addressCountry": "US"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "reviewCount": "1840"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">Skip to content</a>
+
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-[4.25rem] sm:px-6">
+      <a href="#/" class="flex items-center gap-2 font-display text-xl font-extrabold tracking-tight text-slate-900">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-white">
+          <span class="material-symbols-outlined text-[22px] text-white">handshake</span>
+        </span>
+        OriginMakers
+      </a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex" aria-label="Primary">
+        <a data-nav-link href="#/" class="hover:text-brand-dark">Home</a>
+        <a data-nav-link href="#about">About</a>
+        <a data-nav-link href="#/search">Find pros</a>
+        <a data-nav-link href="#/reviews">Reviews</a>
+        <a data-nav-link href="#work-with-us">Work with us</a>
+        <a data-nav-link href="#/contact">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" class="sn-open-booking hidden rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-dark sm:inline-flex">Book now</button>
+        <button type="button" id="mobile-menu-btn" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 md:hidden" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden border-t border-slate-100 bg-white px-4 py-4 md:hidden">
+      <nav class="flex flex-col gap-3 text-sm font-medium" aria-label="Mobile">
+        <a data-nav-link href="#/" class="rounded-lg px-2 py-2 hover:bg-slate-50">Home</a>
+        <a data-nav-link href="#about" class="rounded-lg px-2 py-2 hover:bg-slate-50">About</a>
+        <a data-nav-link href="#/plumber-near-me" class="rounded-lg px-2 py-2 hover:bg-slate-50">Plumber near me</a>
+        <a data-nav-link href="#/electrician-near-me" class="rounded-lg px-2 py-2 hover:bg-slate-50">Electrician near me</a>
+        <a data-nav-link href="#/cleaning-near-me" class="rounded-lg px-2 py-2 hover:bg-slate-50">Cleaning near me</a>
+        <a data-nav-link href="#/search" class="rounded-lg px-2 py-2 hover:bg-slate-50">Find pros</a>
+        <a data-nav-link href="#/reviews" class="rounded-lg px-2 py-2 hover:bg-slate-50">Reviews</a>
+        <a data-nav-link href="#work-with-us" class="rounded-lg px-2 py-2 hover:bg-slate-50">Work with us</a>
+        <a data-nav-link href="#/contact" class="rounded-lg px-2 py-2 hover:bg-slate-50">Contact</a>
+        <button type="button" class="sn-open-booking mt-2 rounded-xl bg-brand py-3 text-center font-semibold text-white">Book now</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <div id="view-home" class="page-view">
+      <section class="relative overflow-hidden bg-gradient-to-b from-brand-soft to-slate-50">
+        <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-emerald-200/40 blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-teal-200/30 blur-3xl"></div>
+        <div class="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
+          <div class="grid items-center gap-12 lg:grid-cols-2">
+            <div>
+              <p class="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-800 ring-1 ring-emerald-200">
+                <span class="material-symbols-outlined text-[16px]">verified</span>
+                Verified pros · Local first · Fair pricing
+              </p>
+              <h1 class="font-hero mt-6 max-w-[22rem] text-balance text-[2.375rem] font-semibold leading-[1.08] tracking-[-0.03em] text-slate-900 sm:max-w-none sm:text-5xl sm:leading-[1.06] sm:tracking-[-0.035em] lg:text-[3.5rem] lg:leading-[1.05]">
+                <span class="block font-medium text-slate-800">Trusted skilled workers</span>
+                <span class="mt-2 block sm:mt-3">
+                  <span class="hero-headline-gradient font-semibold">Near you</span><span class="font-semibold text-slate-700">, on your schedule</span>
+                </span>
+              </h1>
+              <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                Book plumbers, electricians, cleaners, welders, and more. Every pro is identity-checked, skill-verified, and reviewed by neighbors like you. Part-time side hustlers and full-time crews welcome — you choose what fits your budget.
+              </p>
+              <div class="mt-8 space-y-2">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-stretch">
+                  <label class="sr-only" for="hero-location">Location</label>
+                  <div class="flex min-h-[3.25rem] min-w-0 flex-1 items-center gap-2 rounded-full border border-slate-200/90 bg-white pl-4 pr-1.5 shadow-sm ring-1 ring-slate-100 sm:max-w-xl">
+                    <span class="material-symbols-outlined shrink-0 text-slate-400" aria-hidden="true">location_on</span>
+                    <input id="hero-location" type="text" class="min-w-0 flex-1 border-0 bg-transparent py-3 text-[0.9375rem] text-slate-900 placeholder:text-slate-400 focus:ring-0" placeholder="Enter area, ZIP, or landmark" autocomplete="address-level2" />
+                    <button type="button" id="btn-near-me" class="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-slate-900 px-5 text-sm font-semibold text-white transition hover:bg-slate-800">Near me</button>
+                  </div>
+                  <a href="#/search" class="inline-flex h-[3.25rem] shrink-0 items-center justify-center self-stretch rounded-full border border-slate-200 bg-white px-7 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 sm:self-auto">Browse all pros</a>
+                </div>
+                <p class="text-xs leading-snug text-slate-500 sm:max-w-xl">“Near me” uses your browser location when you allow it — then we show pros in your zone.</p>
+              </div>
+              <div class="mt-10 flex flex-wrap gap-6 text-sm text-slate-600">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-brand">star</span>
+                  <span><strong class="text-slate-900">4.8</strong> avg. rating</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-brand">groups</span>
+                  <span><strong class="text-slate-900">2,400+</strong> jobs / month</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-brand">savings</span>
+                  <span>Transparent <strong class="text-slate-900">hourly &amp; job</strong> rates</span>
+                </div>
+              </div>
+            </div>
+            <div class="relative">
+              <div class="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xl shadow-emerald-900/5">
+                <h2 class="font-display text-lg font-bold text-slate-900">Simple booking — 3 steps</h2>
+                <ol class="mt-4 space-y-4">
+                  <li class="flex gap-3">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">1</span>
+                    <div>
+                      <p class="font-semibold text-slate-900">Tell us what you need</p>
+                      <p class="text-sm text-slate-600">Service type, address, and preferred time window.</p>
+                    </div>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">2</span>
+                    <div>
+                      <p class="font-semibold text-slate-900">Pick a verified pro</p>
+                      <p class="text-sm text-slate-600">Compare ratings, price, and availability side by side.</p>
+                    </div>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">3</span>
+                    <div>
+                      <p class="font-semibold text-slate-900">Confirm &amp; relax</p>
+                      <p class="text-sm text-slate-600">We notify your pro; you pay securely after the job.</p>
+                    </div>
+                  </li>
+                </ol>
+                <button type="button" class="sn-open-booking mt-6 w-full rounded-2xl bg-brand py-3.5 text-center text-sm font-bold text-white hover:bg-brand-dark">Start a booking</button>
+              </div>
+              <p class="mt-4 text-center text-xs text-slate-500">Sample UI — wire to your Node/Spring API + PostgreSQL for production.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="cat-heading">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 id="cat-heading" class="font-display text-3xl font-bold text-slate-900">Popular categories</h2>
+            <p class="mt-2 max-w-2xl text-slate-600">Hyperlocal coverage means faster arrivals and lower travel fees — pros who actually work in your neighborhood.</p>
+          </div>
+          <a href="#/search" class="text-sm font-semibold text-brand hover:text-brand-dark">View all categories →</a>
+        </div>
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="#/plumber-near-me" class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow-md">
+            <span class="material-symbols-outlined text-4xl text-emerald-600">plumbing</span>
+            <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Plumbing</h3>
+            <p class="mt-2 text-sm text-slate-600">Leaks, installs, drains, heaters — <span class="font-medium text-brand">plumber near me</span> SEO hub.</p>
+          </a>
+          <a href="#/electrician-near-me" class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow-md">
+            <span class="material-symbols-outlined text-4xl text-amber-500">electrical_services</span>
+            <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Electrical</h3>
+            <p class="mt-2 text-sm text-slate-600">Panels, lighting, EV chargers — licensed electricians.</p>
+          </a>
+          <a href="#/cleaning-near-me" class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow-md">
+            <span class="material-symbols-outlined text-4xl text-sky-500">cleaning_services</span>
+            <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Cleaning</h3>
+            <p class="mt-2 text-sm text-slate-600">Deep clean, recurring maid service, move-out sparkle.</p>
+          </a>
+          <a href="#/search" class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow-md">
+            <span class="material-symbols-outlined text-4xl text-slate-700">construction</span>
+            <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Welding &amp; more</h3>
+            <p class="mt-2 text-sm text-slate-600">Welding, handyman, HVAC — expanding city by city.</p>
+          </a>
+        </div>
+      </section>
+
+      <section id="about" class="scroll-mt-24 border-y border-slate-200 bg-gradient-to-b from-white to-slate-50 py-16" aria-labelledby="landing-about-heading">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="mx-auto max-w-2xl text-center">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-dark">About OriginMakers</p>
+            <h2 id="landing-about-heading" class="font-hero mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Your block matters as much as your city</h2>
+            <p class="mt-4 text-lg text-slate-600">We’re building the most trusted hyperlocal layer for skilled work — matching neighbors with verified pros at fair, transparent rates.</p>
+          </div>
+          <div class="mt-14 grid gap-10 md:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-8 shadow-sm">
+              <h3 class="font-display text-lg font-bold text-slate-900">Vision</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">Anyone can access safe, affordable skilled help within minutes — and talented workers, part-time or full-time, can build a dignified income without opaque middlemen.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-8 shadow-sm">
+              <h3 class="font-display text-lg font-bold text-slate-900">Mission</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">We match demand and supply at the neighborhood level with verification, transparent pricing, and reviews from real completed jobs — fewer no-shows and safer gigs.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-8 shadow-sm">
+              <h3 class="font-display text-lg font-bold text-slate-900">Problem we solve</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">National marketplaces dilute trust and inflate travel costs. OriginMakers compresses the radius, lifts verified pros, and keeps pricing visible so customers and workers both win.</p>
+            </div>
+          </div>
+          <p class="mt-10 text-center text-sm text-slate-500">
+            <a href="#/about" class="font-semibold text-brand hover:text-brand-dark hover:underline">Read the full story</a>
+            <span class="mx-2 text-slate-300" aria-hidden="true">·</span>
+            <a href="#/search" class="font-semibold text-slate-600 hover:text-brand">Browse services</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="border-y border-slate-200 bg-white py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <h2 class="text-center font-display text-3xl font-bold text-slate-900">Why neighbors choose OriginMakers</h2>
+          <div class="mt-12 grid gap-8 md:grid-cols-3">
+            <div class="text-center">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft">
+                <span class="material-symbols-outlined text-brand text-3xl">verified_user</span>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Trust by design</h3>
+              <p class="mt-2 text-sm text-slate-600">ID checks, skill badges, and job history you can read before you book.</p>
+            </div>
+            <div class="text-center">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft">
+                <span class="material-symbols-outlined text-brand text-3xl">map</span>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Truly hyperlocal</h3>
+              <p class="mt-2 text-sm text-slate-600">Search by micro-neighborhood so pros arrive faster and quote fairly.</p>
+            </div>
+            <div class="text-center">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft">
+                <span class="material-symbols-outlined text-brand text-3xl">payments</span>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Affordable choice</h3>
+              <p class="mt-2 text-sm text-slate-600">Compare hourly rates, see minimums, and support part-time locals.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="how-heading">
+        <h2 id="how-heading" class="font-display text-3xl font-bold text-slate-900">How it works</h2>
+        <div class="mt-10 grid gap-8 lg:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 class="font-display text-xl font-bold text-slate-900">1. Search &amp; filter</h3>
+            <p class="mt-3 text-slate-600">Use location, skill, minimum rating, and max price to narrow the list. Results update instantly on the client — swap in PostgreSQL-backed APIs for scale.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 class="font-display text-xl font-bold text-slate-900">2. Compare pros</h3>
+            <p class="mt-3 text-slate-600">Open profiles for bios, review counts, verification badges, and typical response time. Favorite pros for repeat bookings.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 class="font-display text-xl font-bold text-slate-900">3. Book &amp; review</h3>
+            <p class="mt-3 text-slate-600">Confirm slot and pay policy. After completion, rate the visit — reviews power trust for the next customer on the block.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="work-with-us" class="scroll-mt-24 bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 py-16 text-white ring-1 ring-white/5" aria-labelledby="work-with-us-heading">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="grid items-center gap-12 lg:grid-cols-2">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400/90">Work with us</p>
+              <h2 id="work-with-us-heading" class="font-hero mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Become an OriginMakers pro</h2>
+              <p class="mt-4 text-lg text-slate-300">Part-time or full-time — get discovered by neighbors, keep more of what you earn, and build ratings that compound.</p>
+              <ul class="mt-8 space-y-4 text-slate-300">
+                <li class="flex gap-3"><span class="material-symbols-outlined shrink-0 text-emerald-400">check_circle</span> Hyperlocal leads — less driving, more jobs per day</li>
+                <li class="flex gap-3"><span class="material-symbols-outlined shrink-0 text-emerald-400">check_circle</span> Clear job expectations before you accept</li>
+                <li class="flex gap-3"><span class="material-symbols-outlined shrink-0 text-emerald-400">check_circle</span> Reviews that reward quality, not ad spend</li>
+                <li class="flex gap-3"><span class="material-symbols-outlined shrink-0 text-emerald-400">check_circle</span> Optional instant payouts when you connect payouts</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
+              <p class="font-display text-lg font-bold text-white">Start your application</p>
+              <p class="mt-2 text-sm text-slate-400">Takes a few minutes. We’ll follow up for license and insurance verification.</p>
+              <a href="#/register-worker" class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-brand py-3.5 text-center text-sm font-bold text-white transition hover:bg-brand-dark sm:w-auto sm:px-10">Apply to join</a>
+              <p class="mt-4 text-center text-xs text-slate-500 lg:text-left">Already started? <a href="#/register-worker" class="font-semibold text-emerald-400 hover:underline">Continue to the full form</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-t border-white/10 bg-slate-950 py-16 text-white">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <h2 class="font-display text-3xl font-bold">Loved by households &amp; small businesses</h2>
+          <div class="mt-10 grid gap-8 md:grid-cols-3">
+            <figure class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
+              <blockquote class="text-slate-200">“Our kitchen leak was fixed same evening. The plumber was verified, polite, and half the quote I got from a big chain.”</blockquote>
+              <figcaption class="mt-4 text-sm font-semibold text-white">Amelia R. <span class="font-normal text-slate-400">— Downtown</span></figcaption>
+            </figure>
+            <figure class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
+              <blockquote class="text-slate-200">“I run a café. An electrician on OriginMakers installed our EV charger without shutting us down for a full day. Huge win.”</blockquote>
+              <figcaption class="mt-4 text-sm font-semibold text-white">Dev K. <span class="font-normal text-slate-400">— Westside</span></figcaption>
+            </figure>
+            <figure class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
+              <blockquote class="text-slate-200">“As a part-time cleaner, I get serious leads near home. Ratings keep me visible without paying for ads I can’t afford.”</blockquote>
+              <figcaption class="mt-4 text-sm font-semibold text-white">Elena V. <span class="font-normal text-slate-400">— Pro on OriginMakers</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
+        <h2 class="font-display text-3xl font-bold text-slate-900">Ready when you are</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-slate-600">Book a verified pro in three steps, or apply to join the marketplace and grow your local client base.</p>
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <button type="button" class="sn-open-booking w-full rounded-2xl bg-brand px-8 py-4 text-sm font-bold text-white shadow-lg shadow-emerald-900/20 hover:bg-brand-dark sm:w-auto">Book a service</button>
+          <a href="#work-with-us" class="w-full rounded-2xl border border-slate-300 px-8 py-4 text-sm font-bold text-slate-800 hover:bg-slate-100 sm:w-auto">Earn on OriginMakers</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABOUT -->
+    <div id="view-about" class="page-view" hidden>
+      <div class="border-b border-slate-200 bg-brand-soft">
+        <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <h1 class="font-display text-4xl font-extrabold text-slate-900 sm:text-5xl">About OriginMakers</h1>
+          <p class="mt-4 max-w-3xl text-lg text-slate-700">We’re building the most trusted hyperlocal layer for skilled work — where your block matters as much as your city.</p>
+        </div>
+      </div>
+      <div class="mx-auto max-w-6xl space-y-14 px-4 py-14 sm:px-6">
+        <section aria-labelledby="vision-h">
+          <h2 id="vision-h" class="font-display text-2xl font-bold text-slate-900">Vision</h2>
+          <p class="mt-4 text-slate-600">A world where anyone can access safe, affordable skilled help within minutes — and where talented workers, whether part-time or full-time, can build a dignified income without opaque middlemen.</p>
+        </section>
+        <section aria-labelledby="mission-h">
+          <h2 id="mission-h" class="font-display text-2xl font-bold text-slate-900">Mission</h2>
+          <p class="mt-4 text-slate-600">OriginMakers matches demand and supply at the neighborhood level with verification, transparent pricing, and reviews that reflect real completed jobs. We invest in tools that reduce no-shows, disputes, and unsafe gigs.</p>
+        </section>
+        <section aria-labelledby="problem-h">
+          <h2 id="problem-h" class="font-display text-2xl font-bold text-slate-900">The problem we solve</h2>
+          <p class="mt-4 text-slate-600">Marketplaces often optimize for national scale, not your corner store or apartment building. Customers overpay for travel; workers lose hours commuting across town. Trust signals are weak, and affordability suffers. OriginMakers compresses the radius, lifts verified pros, and keeps pricing visible so both sides win.</p>
+        </section>
+        <section class="rounded-2xl border border-slate-200 bg-white p-8">
+          <h2 class="font-display text-xl font-bold text-slate-900">Explore services</h2>
+          <ul class="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
+            <li><a class="text-brand hover:underline" href="#/plumber-near-me">Plumber near me</a></li>
+            <li><a class="text-brand hover:underline" href="#/electrician-near-me">Electrician near me</a></li>
+            <li><a class="text-brand hover:underline" href="#/cleaning-near-me">Cleaning near me</a></li>
+            <li><a class="text-brand hover:underline" href="#/search">Search all pros</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- PLUMBER SEO (800+ words) -->
+    <div id="view-plumber" class="page-view" hidden>
+      <div class="border-b border-slate-200 bg-white">
+        <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+          <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
+            <a href="#/" class="hover:text-brand">Home</a>
+            <span class="mx-2" aria-hidden="true">/</span>
+            <span class="text-slate-800">Plumber near me</span>
+          </nav>
+          <h1 class="mt-4 font-display text-4xl font-extrabold text-slate-900 sm:text-5xl">Plumber near me — fast, verified, local</h1>
+          <p class="mt-4 max-w-3xl text-lg text-slate-600">Hire licensed, reviewed plumbers who already work in your neighborhood. Book online, compare rates, and get help with leaks, clogs, installs, and emergencies.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#/search" class="rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">Find plumbers</a>
+            <button type="button" class="sn-open-booking rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50">Book plumbing help</button>
+          </div>
+        </div>
+      </div>
+      <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+        <h2 class="font-display text-2xl font-bold text-slate-900">Why “plumber near me” still matters in 2026</h2>
+        <p class="mt-4 text-slate-700 leading-relaxed">When a pipe bursts at night or your water heater starts knocking like a drumline, the search bar becomes emotional. You are not looking for a plumbing brand on another continent — you want a <strong>plumber near me</strong> who can arrive quickly, diagnose honestly, and leave your home cleaner than they found it. Hyperlocal marketplaces exist because distance is the hidden tax on home services: fuel, time, callbacks, and scheduling friction all scale with miles. OriginMakers is designed around micro-neighborhoods so the professional you book is already routing through your part of town.</p>
+        <p class="mt-4 text-slate-700 leading-relaxed">National directories often sort by whoever pays the most for placement. That is the opposite of what a stressed homeowner needs. A street-level marketplace instead rewards punctuality, tidy workmanship, and clear estimates — signals that neighbors verify after real visits. When you type <strong>plumber near me</strong> into a generic search engine, you still deserve a short list of people who routinely work a few minutes away, not a random radius drawn from a downtown zip code that happens to include your suburb on paper but not in rush-hour reality.</p>
+        <h3 class="mt-10 font-display text-xl font-bold text-slate-900">What to expect from an OriginMakers plumbing visit</h3>
+        <p class="mt-4 text-slate-700 leading-relaxed">Every listing shows verification badges, average rating, number of completed jobs, and a transparent starting rate. Before you confirm, you can read recent reviews from people on nearby streets — not anonymous blobs from nowhere. During the job, pros are encouraged to explain options in plain language: temporary patch versus permanent fix, OEM parts versus compatible lines, and what can wait versus what cannot. Afterward, you rate the visit on quality, punctuality, and professionalism. Those signals feed back into ranking so great locals rise to the top.</p>
+        <p class="mt-4 text-slate-700 leading-relaxed">You should also expect documentation when it matters: photos of the failure mode, model numbers of replaced components, and warranty language on new installs. Many small landlords and café owners use OriginMakers because they can attach those records directly to a unit or site profile in their account — a workflow you will wire to PostgreSQL in production so history follows the property, not just the phone number.</p>
+        <h3 class="mt-8 font-display text-xl font-bold text-slate-900">Common jobs we route to local plumbers</h3>
+        <ul class="mt-4 list-disc space-y-2 pl-6 text-slate-700">
+          <li>Emergency leak isolation and burst pipe response</li>
+          <li>Drain cleaning, hydro-jetting where permitted, and sewer line troubleshooting</li>
+          <li>Fixture replacement: faucets, toilets, garbage disposals</li>
+          <li>Water heater repair, anode replacement, and new tank or tankless installs</li>
+          <li>Whole-home repiping consultations and remodel rough-in</li>
+          <li>Backflow testing coordination and compliance paperwork (jurisdiction-dependent)</li>
+        </ul>
+        <h3 class="mt-10 font-display text-xl font-bold text-slate-900">How pricing works: hourly, minimums, and trip fees</h3>
+        <p class="mt-4 text-slate-700 leading-relaxed">Skilled trades need predictable economics. A <strong>plumber near me</strong> listing typically shows an hourly band, a minimum visit fee, and whether after-hours rates apply. Hyperlocal matching reduces dead mileage, which often lets pros keep minimums lower than national lead generators. When a job is bigger than a service call, many plumbers switch to a written estimate — you should always ask for line items on material versus labor if something feels vague.</p>
+        <p class="mt-4 text-slate-700 leading-relaxed">The OriginMakers interface nudges pros to disclose those basics before you share your full address, so you are not trapped in a surprise quote conversation on your doorstep. In a full stack build, your Node or Spring Boot service persists quotes, tax lines, and payment holds so disputes drop and chargebacks stay rare.</p>
+        <h3 class="mt-8 font-display text-xl font-bold text-slate-900">How we think about trust and affordability together</h3>
+        <p class="mt-4 text-slate-700 leading-relaxed">Trust without affordability is elitist; affordability without trust is dangerous in plumbing. OriginMakers combines lightweight verification — identity, license or apprenticeship status where applicable, and insurance attestations — with open pricing norms. Pros set hourly or job minimums you can see up front. Customers can favor <em>part-time</em> plumbers building weekend clientele or <em>full-time</em> crews with stocked vans. That flexibility keeps bids competitive and supports workers at different life stages.</p>
+        <h3 class="mt-8 font-display text-xl font-bold text-slate-900">Seasonal maintenance worth scheduling locally</h3>
+        <p class="mt-4 text-slate-700 leading-relaxed">Before winter freeze maps hit your county, outdoor hose bibs and crawl-space pipes deserve inspection. In summer, irrigation cross-connections and sprinkler valves see heavier load. Booking a neighborhood plumber for a short seasonal walkthrough can prevent emergency premiums later. Because the marketplace is hyperlocal, you can often pair that visit with a quick under-sink check for the rental unit upstairs without blowing the whole afternoon.</p>
+        <h3 class="mt-8 font-display text-xl font-bold text-slate-900">Preparing for your appointment</h3>
+        <p class="mt-4 text-slate-700 leading-relaxed">Clear access to the work area, photos of visible leaks, and a short list of symptoms (sounds, smells, water pressure changes) save diagnostic time. If you rent, notify your landlord when required. For older homes, mention galvanized lines or prior polybutylene so your pro brings the right fittings. If you are unsure, say so — a good local plumber will still walk you through a safe plan.</p>
+        <h3 class="mt-8 font-display text-xl font-bold text-slate-900">When to call immediately</h3>
+        <p class="mt-4 text-slate-700 leading-relaxed">Active ceiling staining with bulging drywall, gas odor near appliances, main line sewage backup, or any sparking around water-exposed outlets are red flags. Shut off water at the main valve if it is safe to locate, ventilate the area, and request emergency routing through OriginMakers. Our interface prioritizes nearby pros who accept urgent slots.</p>
+        <h3 class="mt-8 font-display text-xl font-bold text-slate-900">Scaling city by city</h3>
+        <p class="mt-4 text-slate-700 leading-relaxed">We launch corridors before we launch continents. That means your <strong>plumber near me</strong> results stay dense instead of diluted. Behind the scenes, PostgreSQL stores pros, service areas as polygons or radius rules, availability calendars, and review aggregates. A Node or Spring Boot API serves the mobile web and future native apps; Vercel or AWS hosts the edge-fast Next.js frontend in a full production stack. This static demo mirrors the copy, layout, and JSON-LD patterns you will ship there.</p>
+        <p class="mt-4 text-slate-700 leading-relaxed">Ready to compare verified locals? Head to our <a href="#/search" class="font-semibold text-brand hover:underline">search page</a>, filter by Plumbing, set your max rate, and read three reviews before you tap Book. If you are a skilled plumber, <a href="#/register-worker" class="font-semibold text-brand hover:underline">join OriginMakers</a> to get discovered on your own blocks.</p>
+      </article>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "serviceType": "Plumbing",
+        "provider": { "@type": "Organization", "name": "OriginMakers" },
+        "areaServed": { "@type": "City", "name": "Your City" },
+        "name": "Plumber near me",
+        "description": "Book verified local plumbers for leaks, drains, installs, and water heaters."
+      }
+      </script>
+    </div>
+
+    <!-- ELECTRICIAN -->
+    <div id="view-electrician" class="page-view" hidden>
+      <div class="border-b border-slate-200 bg-amber-50">
+        <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+          <nav class="text-sm text-slate-600"><a href="#/" class="hover:text-brand">Home</a> / <span class="text-slate-900">Electrician near me</span></nav>
+          <h1 class="mt-4 font-display text-4xl font-extrabold text-slate-900">Electrician near me</h1>
+          <p class="mt-3 max-w-2xl text-slate-700">Panels, lighting, outlets, and EV charger installs from verified electricians in your area.</p>
+          <div class="mt-6 flex gap-3">
+            <a href="#/search" class="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">Find electricians</a>
+            <a href="#/reviews" class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800">Read reviews</a>
+          </div>
+        </div>
+      </div>
+      <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+        <h2 class="font-display text-2xl font-bold text-slate-900">Safe, local electrical help</h2>
+        <p class="mt-4 text-slate-700 leading-relaxed">Electrical work demands code-aware pros. OriginMakers highlights license status, insurance, and homeowner reviews so you can hire with confidence. Filter by neighborhood to reduce trip fees and speed up installs. From breaker trips to recessed lighting and charger prep, book in three guided steps.</p>
+        <h3 class="mt-8 font-display text-xl font-bold text-slate-900">Internal links</h3>
+        <p class="mt-2"><a class="font-semibold text-brand hover:underline" href="#/plumber-near-me">Plumber near me</a> · <a class="font-semibold text-brand hover:underline" href="#/cleaning-near-me">Cleaning near me</a> · <a class="font-semibold text-brand hover:underline" href="#/contact">Contact</a></p>
+      </div>
+    </div>
+
+    <!-- CLEANING -->
+    <div id="view-cleaning" class="page-view" hidden>
+      <div class="border-b border-slate-200 bg-sky-50">
+        <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+          <nav class="text-sm text-slate-600"><a href="#/" class="hover:text-brand">Home</a> / <span class="text-slate-900">Cleaning near me</span></nav>
+          <h1 class="mt-4 font-display text-4xl font-extrabold text-slate-900">House cleaning near me</h1>
+          <p class="mt-3 max-w-2xl text-slate-700">Deep cleans, recurring visits, and move-out sparkle from rated locals.</p>
+          <a href="#/search" class="mt-6 inline-block rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700">Find cleaners</a>
+        </div>
+      </div>
+      <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+        <h2 class="font-display text-2xl font-bold text-slate-900">Flexible cleaning on your terms</h2>
+        <p class="mt-4 text-slate-700 leading-relaxed">Choose supplies-inclusive or BYO products, set frequency, and read pros who already clean on your side of town. Verified badges and review recency help you pick fast. Supporting part-time cleaners keeps rates fair for families and small rentals.</p>
+        <p class="mt-6"><a class="font-semibold text-brand hover:underline" href="#/register-worker">List your cleaning business</a></p>
+      </div>
+    </div>
+
+    <!-- REGISTER WORKER -->
+    <div id="view-register" class="page-view" hidden>
+      <div class="border-b border-slate-200 bg-slate-900 text-white">
+        <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+          <h1 class="font-display text-4xl font-extrabold">Become an OriginMakers pro</h1>
+          <p class="mt-3 max-w-2xl text-slate-300">Part-time or full-time — get discovered by neighbors, keep more of what you earn, and build ratings that compound.</p>
+        </div>
+      </div>
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-slate-900">Why work with us</h2>
+          <ul class="mt-6 space-y-4 text-slate-700">
+            <li class="flex gap-3"><span class="material-symbols-outlined text-brand">check_circle</span> Hyperlocal leads — less driving, more jobs per day</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-brand">check_circle</span> Transparent customer expectations before you accept</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-brand">check_circle</span> Review system that rewards quality, not ad spend</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-brand">check_circle</span> Optional instant payouts (when connected to your processor)</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 class="font-display text-xl font-bold text-slate-900">Application</h2>
+          <form class="mt-6 space-y-4" action="#" method="post" onsubmit="event.preventDefault(); alert('Thanks! We will email next steps (demo).');">
+            <div>
+              <label class="text-xs font-semibold uppercase tracking-wide text-slate-500" for="rw-name">Full name</label>
+              <input id="rw-name" required class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5" type="text" autocomplete="name" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold uppercase tracking-wide text-slate-500" for="rw-email">Email</label>
+              <input id="rw-email" required class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5" type="email" autocomplete="email" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold uppercase tracking-wide text-slate-500" for="rw-skill">Primary skill</label>
+              <select id="rw-skill" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5">
+                <option>Plumber</option>
+                <option>Electrician</option>
+                <option>Cleaning</option>
+                <option>Welder</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-semibold uppercase tracking-wide text-slate-500" for="rw-area">Service area</label>
+              <input id="rw-area" required class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5" placeholder="Neighborhoods or ZIP codes" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold uppercase tracking-wide text-slate-500" for="rw-bio">Short bio</label>
+              <textarea id="rw-bio" rows="3" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5" placeholder="Years of experience, specialties, certifications"></textarea>
+            </div>
+            <label class="flex items-start gap-2 text-sm text-slate-600">
+              <input type="checkbox" required class="mt-1 rounded border-slate-300 text-brand focus:ring-brand" />
+              I confirm I will provide accurate license/insurance details during onboarding.
+            </label>
+            <button type="submit" class="w-full rounded-xl bg-brand py-3 text-sm font-bold text-white hover:bg-brand-dark">Submit application</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div id="view-search" class="page-view" hidden>
+      <div class="border-b border-slate-200 bg-white">
+        <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+          <h1 class="font-display text-4xl font-extrabold text-slate-900">Find pros near you</h1>
+          <p class="mt-2 text-slate-600">Filter by skill, area keyword, minimum rating, and max hourly rate.</p>
+        </div>
+      </div>
+      <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:flex lg:gap-10">
+        <aside class="mb-8 shrink-0 lg:w-72">
+          <form id="search-filters" class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 class="font-display text-lg font-bold text-slate-900">Filters</h2>
+            <div>
+              <label class="text-xs font-semibold text-slate-500" for="filter-skill">Skill</label>
+              <select id="filter-skill" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2">
+                <option value="">Any</option>
+                <option>Plumber</option>
+                <option>Electrician</option>
+                <option>Cleaning</option>
+                <option>Welder</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-500" for="filter-area">Area contains</label>
+              <input id="filter-area" type="text" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2" placeholder="e.g. downtown" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-500" for="filter-rating">Min rating</label>
+              <select id="filter-rating" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2">
+                <option value="0">Any</option>
+                <option value="4.5">4.5+</option>
+                <option value="4.7">4.7+</option>
+                <option value="4.9">4.9+</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-500" for="filter-price">Max $/hr</label>
+              <select id="filter-price" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2">
+                <option value="999">Any</option>
+                <option value="40">Up to 40</option>
+                <option value="50">Up to 50</option>
+                <option value="60">Up to 60</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full rounded-xl bg-slate-900 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">Apply</button>
+          </form>
+        </aside>
+        <div class="min-w-0 flex-1">
+          <h2 class="sr-only">Results</h2>
+          <div id="search-results" class="grid gap-4 sm:grid-cols-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div id="view-reviews" class="page-view" hidden>
+      <div class="border-b border-slate-200 bg-brand-soft">
+        <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+          <h1 class="font-display text-4xl font-extrabold text-slate-900">Reviews &amp; ratings</h1>
+          <p class="mt-3 max-w-2xl text-slate-700">Real feedback from completed jobs powers trust on OriginMakers.</p>
+        </div>
+      </div>
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+          <h2 class="font-display text-2xl font-bold text-slate-900">Platform aggregate</h2>
+          <p class="mt-2 text-4xl font-extrabold text-slate-900">4.8 <span class="text-2xl text-amber-500">★</span> <span class="text-lg font-normal text-slate-500">across 1,840+ verified reviews</span></p>
+        </div>
+        <div class="mt-10 space-y-6">
+          <article class="rounded-2xl border border-slate-200 bg-white p-6" itemscope itemtype="https://schema.org/Review">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-semibold text-slate-900" itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Amelia R.</span></h3>
+              <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800">Verified job</span>
+            </div>
+            <p class="mt-2 text-amber-500" aria-label="5 out of 5 stars">★★★★★</p>
+            <p class="mt-2 text-slate-700" itemprop="reviewBody">Emergency leak at 9pm. James arrived within the hour, explained the fix, and the invoice matched the estimate.</p>
+            <div itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating" hidden>
+              <meta itemprop="ratingValue" content="5" />
+              <meta itemprop="bestRating" content="5" />
+            </div>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 class="font-semibold text-slate-900">Dev K.</h3>
+            <p class="mt-2 text-amber-500">★★★★★</p>
+            <p class="mt-2 text-slate-700">Priya handled our EV charger install with clean conduit work and passed inspection first time.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 class="font-semibold text-slate-900">Sofia M.</h3>
+            <p class="mt-2 text-amber-500">★★★★☆</p>
+            <p class="mt-2 text-slate-700">Move-out clean was thorough; would book Elena again for monthly maintenance.</p>
+          </article>
+        </div>
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "name": "OriginMakers Marketplace",
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "reviewCount": "1840"
+          }
+        }
+        </script>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="view-contact" class="page-view" hidden>
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:grid lg:grid-cols-2 lg:gap-12">
+        <div>
+          <h1 class="font-display text-4xl font-extrabold text-slate-900">Contact</h1>
+          <p class="mt-4 text-slate-600">Partnerships, press, and city launches — we read every message.</p>
+          <ul class="mt-8 space-y-4 text-slate-700">
+            <li class="flex gap-3"><span class="material-symbols-outlined text-brand">mail</span> hello@originmakers.example</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-brand">call</span> +1 (555) 014-2275</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-brand">location_on</span> 1200 Market St, Your City</li>
+          </ul>
+        </div>
+        <form class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" onsubmit="event.preventDefault(); alert('Message sent (demo).');">
+          <h2 class="font-display text-xl font-bold text-slate-900">Send a note</h2>
+          <div class="mt-4 space-y-3">
+            <input required class="w-full rounded-xl border border-slate-200 px-3 py-2.5" type="text" placeholder="Name" autocomplete="name" />
+            <input required class="w-full rounded-xl border border-slate-200 px-3 py-2.5" type="email" placeholder="Email" autocomplete="email" />
+            <textarea required rows="4" class="w-full rounded-xl border border-slate-200 px-3 py-2.5" placeholder="How can we help?"></textarea>
+          </div>
+          <button type="submit" class="mt-4 w-full rounded-xl bg-brand py-3 font-semibold text-white hover:bg-brand-dark">Send</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4">
+      <div>
+        <p class="font-display text-lg font-extrabold text-slate-900">OriginMakers</p>
+        <p class="mt-2 text-sm text-slate-600">Hyperlocal skilled work, verified and reviewed.</p>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Services</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a class="text-brand hover:underline" href="#/plumber-near-me">Plumber near me</a></li>
+          <li><a class="text-brand hover:underline" href="#/electrician-near-me">Electrician near me</a></li>
+          <li><a class="text-brand hover:underline" href="#/cleaning-near-me">Cleaning near me</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Company</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a class="text-slate-600 hover:text-brand" href="#about">About</a></li>
+          <li><a class="text-slate-600 hover:text-brand" href="#/reviews">Reviews</a></li>
+          <li><a class="text-slate-600 hover:text-brand" href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Pros</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a class="text-slate-600 hover:text-brand" href="#work-with-us">Register</a></li>
+          <li><a class="text-slate-600 hover:text-brand" href="#/search">Find work (demo)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="border-t border-slate-100 py-6 text-center text-xs text-slate-500">© 2026 OriginMakers. Replace example URLs in JSON-LD with your production domain.</p>
+  </footer>
+
+  <!-- Sticky CTAs -->
+  <div class="pointer-events-none fixed bottom-0 left-0 right-0 z-40 flex justify-end p-4 pb-[max(1rem,env(safe-area-inset-bottom))] max-md:justify-center">
+    <button type="button" class="pointer-events-auto sn-open-booking hidden rounded-full bg-brand px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-900/30 hover:bg-brand-dark md:inline-flex">Book now</button>
+  </div>
+  <nav class="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden" aria-label="Quick actions">
+    <div class="flex justify-around py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <a href="#/" class="flex flex-col items-center gap-0.5 text-xs font-semibold text-slate-600"><span class="material-symbols-outlined text-[22px]">home</span>Home</a>
+      <a href="#/search" class="flex flex-col items-center gap-0.5 text-xs font-semibold text-slate-600"><span class="material-symbols-outlined text-[22px]">search</span>Find</a>
+      <button type="button" class="sn-open-booking flex flex-col items-center gap-0.5 text-xs font-bold text-brand"><span class="material-symbols-outlined text-[22px]">event_available</span>Book</button>
+      <a href="#/reviews" class="flex flex-col items-center gap-0.5 text-xs font-semibold text-slate-600"><span class="material-symbols-outlined text-[22px]">reviews</span>Reviews</a>
+    </div>
+  </nav>
+  <div class="h-16 md:h-0" aria-hidden="true"></div>
+
+  <!-- Booking modal -->
+  <div id="modal-booking" class="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 p-4 sm:items-center" hidden role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-white p-6 shadow-2xl sm:rounded-2xl">
+      <div class="flex items-center justify-between gap-4">
+        <h2 id="booking-title" class="font-display text-xl font-bold text-slate-900">Book a service</h2>
+        <button type="button" id="modal-booking-close" class="rounded-lg p-2 hover:bg-slate-100" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <p id="booking-step-indicator" class="mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Step 1 of 3</p>
+      <div id="booking-body" class="mt-4"></div>
+    </div>
+  </div>
+
+  <!-- Profile modal -->
+  <div id="modal-profile" class="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 p-4 sm:items-center" hidden role="dialog" aria-modal="true" aria-labelledby="profile-title">
+    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-white p-6 shadow-2xl sm:rounded-2xl">
+      <div class="flex items-center justify-between gap-4">
+        <h2 id="profile-title" class="font-display text-xl font-bold text-slate-900">Worker profile</h2>
+        <button type="button" id="modal-profile-close" class="rounded-lg p-2 hover:bg-slate-100" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div id="profile-content" class="mt-4"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("mobile-menu-btn")?.addEventListener("click", function () {
+      const menu = document.getElementById("mobile-menu");
+      const open = menu.classList.toggle("hidden");
+      this.setAttribute("aria-expanded", String(!open));
+    });
+    document.querySelectorAll("#mobile-menu a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        document.getElementById("mobile-menu")?.classList.add("hidden");
+        document.getElementById("mobile-menu-btn")?.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+  <script src="assets/marketplace.js" defer></script>
+</body>
+</html>
